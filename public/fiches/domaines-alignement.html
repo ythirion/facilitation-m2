@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cartes domaine · Atelier d'alignement</title>
+<link rel="stylesheet" href="fiches.css">
+<!-- Trois domaines au choix : imprimer seulement la page retenue. Le cadre du bas est laissé vide pour dessiner le domaine. -->
+<style>
+  .sheet--pad { padding: 14mm 16mm; font-size: 11pt; }
+  .vision { font-size: 14pt; font-weight: 600; line-height: 1.35; }
+  .draw { flex: 1; border: .6mm dashed var(--muted); padding: 3mm 4mm; color: var(--muted); font-size: 9pt; }
+</style>
+</head>
+<body>
+<div class="toolbar"><span>Cartes domaine · imprimer la page du domaine retenu, une par groupe</span><button onclick="print()">Imprimer</button></div>
+<div id="p"></div>
+<script>
+const DOMAINES = [
+  { nom: 'Une agence de voyage dans le temps',
+    vision: 'Pour les gens qui trouvent le présent un peu fade, vendre des séjours dans le passé dont on revient entier, à la bonne époque, et sans avoir effacé ses grands-parents.',
+    p: [['Josiane, 58 ans, touriste temporelle', ['Rêve de voir un dinosaure de près, et de faire un selfie avec', 'N\'a pas lu les consignes de sécurité', '« Promis, je ne touche à rien. »']],
+        ['Basile, 34 ans, agent anti-paradoxe', ['Répare les bêtises des clients, siècle par siècle', 'A déjà croisé trois versions de lui-même cette semaine', '« Qui a encore laissé une trottinette en 1789 ? »']]],
+    bornes: 'De « je veux partir au Crétacé » à « je suis rentrée, et le présent est intact ».' },
+  { nom: 'Une assurance pour super-vilains',
+    vision: 'Pour les super-vilains dont les plans échouent toujours, assurer bases secrètes, lasers et requins, et rembourser à temps pour la prochaine tentative.',
+    p: [['Docteur Cataclysme, 47 ans, assuré', ['Quatre bases détruites cette année', 'Oublie toujours de déclarer le volcan', '« Cette fois, mon plan est parfait. »']],
+        ['Odile, 39 ans, experte en sinistres', ['Visite des ruines encore fumantes, casque sur la tête', 'Soupçonne une fraude au rayon laser', '« Un héros était-il impliqué ? Il me faut le formulaire B12. »']]],
+    bornes: 'De « je veux assurer mon volcan » à « le sinistre est remboursé, le plan suivant peut commencer ».' },
+  { nom: 'La location de dragons entre particuliers',
+    vision: 'Pour les propriétaires dont le dragon s\'ennuie et les chevaliers sans monture, louer un dragon à la journée, et le rendre nourri, sans avoir brûlé le village.',
+    p: [['Gontran, 52 ans, propriétaire', ['Son dragon mange douze moutons par jour', 'Très attaché à lui, note sévèrement les locataires', '« Il est adorable. Évitez juste le contact visuel. »']],
+        ['Aliénor, 26 ans, chevaleresse à son compte', ['Trois princes à délivrer avant vendredi', 'A perdu sa dernière caution dans un incendie', '« Il est inclus, le plein de soufre ? »']]],
+    bornes: 'De « il me faut un dragon pour jeudi » à « il est rendu, et la caution aussi ».' },
+];
+document.getElementById('p').innerHTML = DOMAINES.map(d => `
+  <section class="sheet sheet--pad">
+    <div><span class="kicker">Atelier d'alignement · carte domaine</span><h1>${d.nom}</h1></div>
+    <div class="box box--hl"><h3>La vision</h3><p class="vision">${d.vision}</p></div>
+    <div class="cols">${d.p.map(([n, l]) => `<div class="box"><h2>${n}</h2><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+    <p><b>Où commence et finit l'histoire :</b> ${d.bornes}</p>
+    <div class="draw">Le domaine</div>
+  </section>`).join('');
+</script>
+</body>
+</html>

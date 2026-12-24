@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cartes situation · À toi de faciliter</title>
+<link rel="stylesheet" href="fiches.css">
+<!-- Quatre feuilles A4 : une par binôme. La situation 3 est au choix, alignement ou décision. -->
+<style>
+  .sheet--pad { gap: 3.5mm; padding: 10mm 16mm; font-size: 10.6pt; }
+  .lead h2 span { display: inline-block; background: var(--ink); color: #fff; padding: 0 2.5mm; margin-right: 1mm; }
+  .cols .box { font-size: 10.5pt; }
+  .temps { border-style: dashed; }
+</style>
+</head>
+<body>
+<div class="toolbar"><span>Cartes situation · une feuille par binôme, trois par groupe (la 3 est au choix)</span><button onclick="print()">Imprimer</button></div>
+
+<section class="sheet sheet--pad" id="daily">
+  <div><span class="kicker">Situation 1 · 15 minutes en tout, pour les deux dailies</span><h1>Daily from hell</h1></div>
+  <div class="box"><h2>La situation</h2><p>Tu facilites le daily de l'équipe qui développe le site d'une <b>agence de voyage dans le temps</b>. Démo vendredi, celui de cette semaine. Chaque membre de l'équipe joue en secret un personnage qui fait dérailler la réunion. À toi de ramener l'équipe vers son objectif.</p></div>
+  <div class="box box--hl"><h2>Ce qui doit exister à la fin de chaque daily</h2><ul><li>Tout le monde sait où en est l'objectif du sprint</li><li>Les blocages sont visibles sur le tableau</li><li>On sait qui aide qui juste après</li></ul></div>
+  <div class="cols">
+    <div class="box lead"><h2><span>A</span> premier daily</h2><p>A facilite. B observe et note les gestes qui marchent.</p></div>
+    <div class="box lead"><h2><span>B</span> second daily</h2><p>Les joueurs changent de carte. B facilite, A observe.</p></div>
+  </div>
+  <div class="box temps"><h2>Le temps, c'est à toi et ton binôme de le répartir</h2><p>Prévois la mise en place, les deux dailies et le changement de cartes. Un daily trop long, c'est un daily raté.</p></div>
+  <div class="box"><h2>À préparer</h2><ul>
+    <li>La phrase d'ouverture : objectif, durée, règle de parole</li>
+    <li>Le format : tour de parole, ou lecture du tableau de droite à gauche</li>
+    <li>Une phrase pour chaque cas : monologue, débat, retard, silence, coupure de parole, prise de pouvoir</li>
+    <li>Le tableau au mur, un parking lot, un minuteur</li>
+    <li>La phrase de clôture : qui reste après, et pour quoi</li></ul></div>
+  <div class="box"><h2>Pièges</h2><ul>
+    <li>Résoudre les problèmes pendant le daily</li>
+    <li>Recadrer la personne au lieu du comportement</li>
+    <li>Distribuer soi-même le travail : tu portes le processus, pas les tickets</li></ul></div>
+  <p class="small muted">Pour t'inspirer : <b>liberatingstructures.fr</b>, <b>scrumguides.org</b>. Tu sais que des personnages sont dans la salle, pas lesquels. Ne regarde pas les cartes en préparant.</p>
+</section>
+
+<section class="sheet sheet--pad" id="retro">
+  <div><span class="kicker">Situation 2 · 20 minutes en tout</span><h1>Rétrospective express</h1></div>
+  <div class="box"><h2>La situation</h2><p>Ton groupe fait la rétrospective de son cursus. Les participants jouent leur propre rôle : ce qui est dit est vrai.</p></div>
+  <div class="box box--hl"><h2>Ce qui doit exister à la fin</h2><ul><li>Ce qui marche et qu'on veut garder</li><li>Les axes d'amélioration, regroupés</li><li><b>1 ou 2 actions concrètes</b> : quoi, qui, pour quand. Elles dépendent du groupe, pas seulement de l'école.</li></ul></div>
+  <div class="cols">
+    <div class="box lead"><h2><span>A</span> ouvrir</h2><ul><li>Cadre et objectif</li><li>Tour d'arrivée</li><li>Écriture en silence</li><li>Partage au mur</li></ul></div>
+    <div class="box lead"><h2><span>B</span> refermer</h2><ul><li>Regrouper et nommer</li><li>Voter</li><li>Formuler une action et vérifier l'adhésion</li><li>Clôture</li></ul></div>
+  </div>
+  <div class="box temps"><h2>Le temps, c'est à toi et ton binôme de le répartir</h2><p>Donne une durée à chaque étape et note-la sur le canevas. Garde assez de temps pour décider. Que couper en cas de retard ?</p></div>
+  <div class="box"><h2>À préparer</h2><ul>
+    <li>Le format, choisi pour ce groupe aujourd'hui : quelle énergie, quelles tensions, quelle profondeur ?</li>
+    <li>La question d'ouverture, sans oui ni non</li>
+    <li>Le support au mur, dessiné avant de commencer</li>
+    <li>Le mode de décision, annoncé dès le début</li>
+    <li>Le passage de relais entre A et B</li></ul></div>
+  <div class="box"><h2>Pièges</h2><ul>
+    <li>Récolter trop longtemps, et ne plus avoir le temps de décider</li>
+    <li>« Mieux communiquer » n'est pas une action</li>
+    <li>Viser une personne absente : on parle de faits et d'effets, en « je »</li>
+    <li>Défendre l'école, ou l'accabler : tu facilites, tu ne prends pas parti</li></ul></div>
+  <p class="small muted">Pour choisir un format : <b>retromat.org/fr</b>, <b>funretrospectives.com</b>. Les actions sortent de la salle seulement si le groupe est d'accord.</p>
+</section>
+
+<section class="sheet sheet--pad" id="alignement">
+  <div><span class="kicker">Situation 3, au choix · 25 minutes en tout</span><h1>Atelier d'alignement</h1></div>
+  <div class="box"><h2>La situation</h2><p>Une équipe démarre un produit. Chaque personne a sa propre idée de ce qu'il faut construire. La vision et les deux personas sont sur la carte domaine. Choisis <b>un</b> format.</p></div>
+  <div class="cols">
+    <div class="box"><h2>Event Storming</h2><p><b>Pour comprendre</b> ce qui se passe dans le domaine.</p><p class="small">Orange : un événement, au passé (« Siècle réservé »). Rose : un point chaud, une question, un désaccord.</p></div>
+    <div class="box"><h2>User Story Mapping</h2><p><b>Pour choisir</b> quoi construire en premier.</p><p class="small">En haut, les étapes du persona, de gauche à droite. Dessous, ce qui l'aide à chaque étape. Une ligne sépare la première version du reste.</p></div>
+  </div>
+  <div class="box box--hl"><h2>Ce qui doit exister à la fin</h2><ul><li><b>Event Storming</b> : une frise d'événements partagée, et le point chaud à traiter en premier</li><li><b>User Story Mapping</b> : une carte partagée, et une première version qui sert un persona de bout en bout</li></ul></div>
+  <div class="cols">
+    <div class="box lead"><h2><span>A</span> ouvrir</h2><ul><li>Vision, personas, règles</li><li>Écriture en silence</li><li>Mise en ordre au mur</li></ul></div>
+    <div class="box lead"><h2><span>B</span> refermer</h2><ul><li>Raconter la frise ou la carte à voix haute</li><li>Marquer les désaccords et les manques</li><li>Choisir, avec un mode annoncé</li><li>Clôture</li></ul></div>
+  </div>
+  <div class="box temps"><h2>Le temps, c'est à toi et ton binôme de le répartir</h2><p>Donne une durée à chaque étape et note-la sur le canevas. À quel moment passer le relais ? Que couper en cas de retard ?</p></div>
+  <div class="box"><h2>À préparer</h2><ul>
+    <li>Un premier post-it d'exemple pour chaque couleur, et la légende au mur</li>
+    <li>Un mur long, ou deux tables bout à bout</li>
+    <li>Où commence et où s'arrête l'histoire qu'on explore</li></ul></div>
+  <div class="box"><h2>Pièges</h2><ul>
+    <li>Écrire les post-its à la place du groupe</li><li>Parler base de données et écrans dès le début</li><li>Vouloir tout couvrir : une histoire complète vaut mieux que dix entamées</li></ul></div>
+  <p class="small muted">Pour t'aider : <b>eventstorming.com</b>, <b>jpattonassociates.com/story-mapping</b>.</p>
+</section>
+<section class="sheet sheet--pad" id="decision">
+  <div><span class="kicker">Situation 3, au choix · 25 minutes en tout</span><h1>La décision impossible</h1></div>
+  <div class="box"><h2>La situation</h2><p>Une cliente de l'agence de voyage dans le temps a oublié son téléphone en 1789, et le présent commence à changer. L'équipe doit choisir : y retourner, ne rien faire ou tout avouer. Chaque personne a une position secrète, et une bonne raison de ne pas tout dire.</p></div>
+  <div class="box box--hl"><h2>Ce qui doit exister à la fin</h2><ul><li><b>Une décision écrite</b> : quoi, et qui fait quoi</li><li>Ce qui ferait revenir dessus</li><li>Tout le monde peut dire comment elle a été prise</li></ul></div>
+  <div class="cols">
+    <div class="box lead"><h2><span>A</span> ouvrir</h2><ul><li>Cadre, et mode de décision annoncé</li><li>Les options, et d'autres s'il y en a</li><li>Ce que chaque option a d'inquiétant</li></ul></div>
+    <div class="box lead"><h2><span>B</span> refermer</h2><ul><li>Une proposition, avec les mots du groupe</li><li>Les objections, une par une</li><li>La décision, puis la clôture</li></ul></div>
+  </div>
+  <div class="box temps"><h2>Le temps, c'est à toi et ton binôme de le répartir</h2><p>Donne une durée à chaque étape et note-la sur le canevas. Ouvrir trop vite cache les vraies raisons, refermer trop tard empêche de décider.</p></div>
+  <div class="box"><h2>À préparer</h2><ul>
+    <li>Le mode de décision : consentement, vote pondéré, délégation… et ce qu'on fait si on bloque</li>
+    <li>Une question qui fait sortir les inquiétudes, pas seulement les positions</li>
+    <li>Un moyen d'entendre les personnes qui parlent peu</li>
+    <li>L'affiche de l'incident au mur, et de quoi noter les objections</li></ul></div>
+  <div class="box"><h2>Pièges</h2><ul>
+    <li>Voter tout de suite, puis découvrir les vrais problèmes après</li>
+    <li>Prendre un silence pour un accord</li>
+    <li>Glisser ta solution préférée dans la proposition</li></ul></div>
+  <p class="small muted">Tu sais que chaque personne cache quelque chose, pas quoi. Ne regarde pas les cartes position en préparant. Pour t'aider : <b>patterns.sociocracy30.org</b>.</p>
+</section>
+</body>
+</html>

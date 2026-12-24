@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cartes personnages · Daily from hell</title>
+<link rel="stylesheet" href="fiches.css">
+<!--
+  Adapté du cours « Communication en entreprise » (module 06).
+  Ce qui change : l'équipe est une équipe de développement, et chaque carte dit
+  quel geste de facilitation ramène le personnage dans le groupe.
+  Un jeu de 9 cartes par groupe (A6, 4 par feuille).
+-->
+<style>
+  .card { display: flex; flex-direction: column; gap: 2.5mm; padding: 6mm; }
+  .top { display: grid; grid-template-columns: 32mm 1fr; gap: 4mm; }
+  .top img { width: 32mm; height: 42mm; object-fit: contain; border: .6mm solid var(--line); padding: 1mm; }
+  .card h2 { font-size: 16pt; margin: 1mm 0 2mm; }
+  .what { font-weight: 700; font-size: 11pt; line-height: 1.3; }
+  .card ul { font-size: 11pt; line-height: 1.35; }
+  .line { font-size: 11.5pt; font-weight: 600; }
+  .key { background: var(--hl); padding: 2.5mm 3mm; font-size: 10.8pt; line-height: 1.35; margin-top: auto; }
+  .rule { font-size: 7.2pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="toolbar"><span>Cartes personnages · un jeu de 9 par groupe, à découper</span><button onclick="print()">Imprimer</button></div>
+<div id="pages"></div>
+<script>
+const CARTES = [
+  { id: 'yoda', nom: 'Yoda', quoi: 'Tu parles par énigmes. Personne ne sait où en est ton ticket.',
+    jeu: ['Inverse tes phrases, reste vague sur l\'avancée', 'Si on te demande « ça va ? », réponds par une autre énigme'],
+    rep: '« Avancé, le ticket a. Fini, il n\'est pas. »',
+    cle: 'on reformule et on te demande du concret (« que reste-t-il à faire ? »). Réponds alors clairement.' },
+  { id: 'obi-wan', nom: 'Obi-Wan Kenobi', quoi: 'Tu transformes le point en débat d\'architecture.',
+    jeu: ['Accroche-toi à un choix technique cité par quelqu\'un et conteste-le', 'Relance : tout dépend du point de vue'],
+    rep: '« Un monolithe ? Vrai… d\'un certain point de vue. »',
+    cle: 'on note ton sujet au parking lot et on te dit quand il sera traité. Lâche le débat.' },
+  { id: 'empereur', nom: 'L\'Empereur', quoi: 'Le daily est un rapport à ta personne. C\'est toi qui décides.',
+    jeu: ['Distribue la parole à la place de la facilitation, demande des comptes', 'Tranche les sujets des autres'],
+    rep: '« Bien. Et toi, pourquoi ce n\'est pas fini ? »',
+    cle: 'on rappelle à quoi sert le daily et qui tient le cadre. Redeviens membre de l\'équipe et parle de ton ticket.' },
+  { id: 'c3po', nom: 'C-3PO', quoi: 'Tu te lances dans un monologue de détails techniques.',
+    jeu: ['Donne des chiffres, des numéros de version, des messages d\'erreur', 'Ne remarque pas que les autres décrochent'],
+    rep: '« Pour être tout à fait précis, il faut d\'abord rappeler que… »',
+    cle: 'on t\'interrompt avec tact et on te demande l\'essentiel en une phrase. Donne-la.' },
+  { id: 'han', nom: 'Han', quoi: 'Tu arrives en retard et demandes qu\'on reprenne depuis le début.',
+    jeu: ['Entre une minute après le début, sans t\'excuser', 'Pose une question à laquelle on vient de répondre'],
+    rep: '« Je n\'ai rien raté ? On peut refaire un rapide tour ? »',
+    cle: 'on t\'accueille sans refaire le tour, et quelqu\'un te résume après. Suis le point.' },
+  { id: 'luke', nom: 'Luke', quoi: 'Ton ticket est bloqué, mais tu réponds « rien à signaler ».',
+    jeu: ['Choisis en secret la cause du blocage, et tais-la', 'Si on te met la pression, minimise : « ça va aller »'],
+    rep: '« Pour moi, rien à signaler. »',
+    cle: 'on te pose une question ouverte, sans jugement (« de quoi aurais-tu besoin pour finir ? »). Dis le blocage.' },
+  { id: 'ewok', nom: 'L\'Ewok', quoi: 'Tu ne parles qu\'en petits sons. Personne ne sait si tu es d\'accord.',
+    jeu: ['Réagis par des « hmm », des soupirs, des « yub yub »', 'À ton tour : quelques sons et un sourire'],
+    rep: '« Yub… yub ? Hmmm. »',
+    cle: 'on te propose un autre moyen que la parole (pouce levé, post-it, déplacer le ticket). Participe ainsi.' },
+  { id: 'lando', nom: 'Lando', quoi: 'Tu es sur ton téléphone et tu ne suis pas.',
+    jeu: ['Regarde ton écran, réponds à côté', 'À ton tour, demande « on en est où ? »'],
+    rep: '« Pardon, tu peux répéter la question ? »',
+    cle: 'on rappelle le cadre à tout le groupe, ou on te confie un rôle (le temps, le tableau). Pose le téléphone.' },
+  { id: 'boba-fett', nom: 'Boba Fett', quoi: 'Tu coupes la parole et contestes chaque décision.',
+    jeu: ['Interromps au milieu des phrases', 'Remets en cause ce qui vient d\'être décidé'],
+    rep: '« On n\'a pas le temps pour ça. »',
+    cle: 'on nomme l\'interruption et on te demande une objection argumentée. Donnes-en une seule, puis laisse parler.' },
+];
+const carte = k => `
+  <article class="card">
+    <div class="top">
+      <img src="images/${k.id}.webp" alt="">
+      <div>
+        <span class="kicker">Daily from hell · carte secrète</span>
+        <h2>${k.nom}</h2>
+        <p class="what">${k.quoi}</p>
+      </div>
+    </div>
+    <div><h3>Comment le jouer</h3><ul>${k.jeu.map(j => `<li>${j}</li>`).join('')}</ul></div>
+    <p class="line">${k.rep}</p>
+    <div class="key"><b>Tu te calmes si…</b> ${k.cle}</div>
+    <div class="rule">Tu joues un comportement, pas une personne. Ne montre pas ta carte.</div>
+  </article>`;
+let html = '';
+for (let i = 0; i < CARTES.length; i += 4)
+  html += `<section class="sheet"><div class="cards cards--2x2">${CARTES.slice(i, i + 4).map(carte).join('')}</div></section>`;
+document.getElementById('pages').innerHTML = html;
+</script>
+</body>
+</html>

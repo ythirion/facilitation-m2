@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Grille d'évaluation · Investissement</title>
+<link rel="stylesheet" href="fiches.css">
+<!-- Pour l'intervenant : une feuille par groupe, 7 lignes. Barème proposé, 4 critères sur 5. -->
+<style>
+  td { height: 13.5mm; } td:first-child { width: 48mm; } td.n { width: 25mm; }
+  .levels { font-size: 9pt; }
+  .levels td, .levels th { height: auto; }
+  .levels td:first-child { width: 42mm; }
+</style>
+</head>
+<body>
+<div class="toolbar"><span>Grille d'évaluation · une feuille par groupe, pour l'intervenant</span><button onclick="print()">Imprimer</button></div>
+<section class="sheet sheet--landscape sheet--pad">
+  <div style="display:flex;justify-content:space-between;align-items:end"><div><span class="kicker">Techniques de facilitation · M2 · Coda Dijon</span><h1>Investissement, sur 20</h1></div><p>Groupe : ________ &nbsp; Date : ______________</p></div>
+  <table class="grid levels">
+    <thead><tr><th>Critère, sur 5</th><th>1 à 2</th><th>3 à 4</th><th>5</th></tr></thead>
+    <tbody>
+      <tr><td><b>Je prépare</b></td><td>Canevas à peine entamé</td><td>But et processus clairs, matériel prêt</td><td>Et un plan B, un relais préparé avec le binôme</td></tr>
+      <tr><td><b>Je me lance</b></td><td>Laisse l'autre mener</td><td>Tient son moment, pose le cadre</td><td>Et ajuste en direct selon le groupe</td></tr>
+      <tr><td><b>Je contribue</b></td><td>Présence passive</td><td>Participe aux ateliers des autres</td><td>Et aide les autres à prendre leur place</td></tr>
+      <tr><td><b>Je prends du recul</b></td><td>Fiche vide ou générale</td><td>Feedbacks précis, donnés et reçus</td><td>Et une chose précise à retenter</td></tr>
+    </tbody>
+  </table>
+  <table class="grid">
+    <thead><tr><th>Étudiant·e</th><th>Prépare /5</th><th>Se lance /5</th><th>Contribue /5</th><th>Recul /5</th><th>Total /20</th><th>Ce que j'ai vu</th></tr></thead>
+    <tbody id="t"></tbody>
+  </table>
+</section>
+<script>
+document.getElementById('t').innerHTML = `<tr><td></td>${'<td class="n"></td>'.repeat(5)}<td></td></tr>`.repeat(7);
+</script>
+</body>
+</html>

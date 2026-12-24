@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche de feedback · À toi de faciliter</title>
+<link rel="stylesheet" href="fiches.css">
+<!-- Une fiche A5 par étudiant·e (2 par feuille). Remplie pendant le feedback, remise en fin de journée. -->
+<style>
+  .half { padding: 7mm 13mm 5mm; display: flex; flex-direction: column; gap: 2.2mm; }
+  .half h1 { font-size: 15pt; }
+  .id { display: grid; grid-template-columns: 1.2fr .6fr 1.4fr; gap: 5mm; font-size: 9pt; }
+  .id div { border-bottom: .3mm solid var(--muted); height: 7mm; padding-top: 1.5mm; }
+  .half .cols { flex: 1; }
+  .half .box { padding: 2.5mm 3.5mm; font-size: 9pt; display: flex; flex-direction: column; }
+  .half .write { flex: 1; min-height: 6mm; max-height: 11mm; }
+</style>
+</head>
+<body>
+<div class="toolbar"><span>Fiche de feedback · une par étudiant·e, 2 par feuille</span><button onclick="print()">Imprimer</button></div>
+<section class="sheet"><div class="cards cards--2x1" id="p"></div></section>
+<script>
+const lignes = n => '<div class="write"></div>'.repeat(n);
+const f = `<div class="half">
+  <div><span class="kicker">À toi de faciliter</span><h1>Ma fiche de feedback</h1></div>
+  <div class="id"><div><b>Prénom, nom</b></div><div><b>Groupe</b></div><div><b>Situation et moment tenu</b></div></div>
+  <div class="cols">
+    <div class="box"><h3>Mon regard d'abord</h3>Le geste dont je suis content·e ${lignes(3)} Ce que je ferais autrement ${lignes(3)}</div>
+    <div class="box"><h3>Ce que le groupe a vu</h3>À garder : « quand tu as…, ça m'a… » ${lignes(3)} À essayer : « la prochaine fois, tu pourrais… » ${lignes(3)}</div>
+  </div>
+  <div class="box box--hl"><h3>Ce que j'ai apporté quand je ne facilitais pas</h3>${lignes(1)}</div>
+</div>`;
+document.getElementById('p').innerHTML = f + f;
+</script>
+</body>
+</html>

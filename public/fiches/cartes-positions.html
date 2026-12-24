@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cartes position · La décision impossible</title>
+<link rel="stylesheet" href="fiches.css">
+<!--
+  Un jeu de 6 cartes par groupe qui choisit cette situation (A6, 4 par feuille).
+  Distribuer dans l'ordre : les quatre premières suffisent pour un groupe de 6.
+  Avec 3 participants : garder Aya, Zoé et Nadia. Lucien et Côme sont en réserve.
+  Le binôme qui facilite ne doit pas les voir.
+-->
+<style>
+  .card { display: flex; flex-direction: column; gap: 3mm; padding: 7mm; }
+  .card h2 { font-size: 16pt; margin: 1mm 0 0; }
+  .role { font-size: 10pt; color: var(--muted); }
+  .card h3 { font-size: 9pt; }
+  .card p { font-size: 11pt; line-height: 1.35; }
+  .def { font-weight: 700; }
+  .key { background: var(--hl); padding: 2.5mm 3mm; margin-top: auto; }
+  .key p { font-size: 10.6pt; }
+  .card .rule { font-size: 7.4pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="toolbar"><span>Cartes position · un jeu par groupe, à découper · à ne pas montrer au binôme qui facilite</span><button onclick="print()">Imprimer</button></div>
+<div id="pages"></div>
+<script>
+const CARTES = [
+  { nom: 'Aya', role: 'Développe la machine à remonter le temps',
+    def: 'Personne ne repart en 1789. C\'est non.',
+    peur: 'Tu connais un bug : la machine dépose les gens trois minutes trop tôt, donc face à leur double. Tu n\'as pas osé le dire.',
+    cle: 'on te demande ce qui rend le retour risqué, sans chercher de coupable. Parle alors du bug.' },
+  { nom: 'Zoé', role: 'En stage depuis lundi',
+    def: '« Moi, je suivrai l\'avis du groupe. »',
+    peur: 'Tu as une quatrième idée : le téléphone capte encore, on pourrait l\'appeler. Tu as peur d\'avoir l\'air ridicule.',
+    cle: 'on t\'invite à parler, on fait un tour, ou on passe par l\'écrit. Donne alors ton idée.' },
+  { nom: 'Basile', role: 'Agent anti-paradoxe',
+    def: 'On y retourne, tout de suite. Chaque minute compte.',
+    peur: 'C\'est toujours toi qu\'on envoie, sans plan de secours. Tu es épuisé.',
+    cle: 'on te demande de quoi tu aurais besoin, ou on prévoit que tu ne partes pas seul. Accepte alors d\'attendre un vrai plan.' },
+  { nom: 'Nadia', role: 'Dirige l\'agence',
+    def: 'On ne fait rien, et surtout on n\'en parle pas.',
+    peur: 'La licence de l\'agence est renouvelée la semaine prochaine. Un scandale, et tout s\'arrête.',
+    cle: 'on te demande ce que coûte l\'attente, ou on propose une décision qu\'on pourra revoir à une date fixée. Ouvre-toi alors aux autres options.' },
+  { nom: 'Côme', role: 'Relation client', reserve: true,
+    def: 'On avoue tout aux clients, aujourd\'hui.',
+    peur: 'Tu as déjà répondu à une journaliste. Personne ne le sait.',
+    cle: 'on te demande pourquoi aujourd\'hui, ou on propose d\'écrire le message ensemble. Dis alors ce que tu as déjà fait.' },
+  { nom: 'Lucien', role: 'Historien de l\'agence', reserve: true,
+    def: 'On ne fait rien : l\'histoire se répare toute seule.',
+    peur: 'Dans le présent modifié, tu as enfin ta chaire à la Sorbonne. Tu aimerais bien la garder.',
+    cle: 'on ramène le groupe à un critère commun, ou on distingue une objection d\'une préférence. Reconnais alors que c\'est une préférence.' },
+];
+const carte = k => `<article class="card">
+  <div><span class="kicker">La décision impossible · carte secrète${k.reserve ? ' · réserve' : ''}</span><h2>${k.nom}</h2><p class="role">${k.role}</p></div>
+  <div><h3>Ce que tu défends</h3><p class="def">${k.def}</p></div>
+  <div><h3>Ce que tu ne dis pas</h3><p>${k.peur}</p></div>
+  <div class="key"><p><b>Tu bouges si…</b> ${k.cle}</p></div>
+  <p class="rule">Tiens ta position, sans bloquer pour bloquer. Ne montre pas ta carte.</p>
+</article>`;
+let html = '';
+for (let i = 0; i < CARTES.length; i += 4) html += `<section class="sheet"><div class="cards cards--2x2">${CARTES.slice(i, i + 4).map(carte).join('')}</div></section>`;
+document.getElementById('pages').innerHTML = html;
+</script>
+</body>
+</html>
